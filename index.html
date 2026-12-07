@@ -221,7 +221,11 @@ async function performSearch(event) {
       (_, index) => String(first + index)
     );
     const search = await pagefind.search(query, {
-      filters: { session: allowedSessions }
+      filters: {
+        session: {
+          any: allowedSessions
+        }
+      }
     });
     if (!search.results.length) {
       status.textContent = noResultsMessage;
