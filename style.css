@@ -51,7 +51,6 @@ a { color: var(--accent); }
 .archive-result-title { font-weight: 650; text-decoration: none; }
 .archive-result-excerpt { margin: 6px 0 0; color: var(--muted); }
 .archive-result-excerpt mark { background: #66552b; color: #fff3c4; border-radius: 2px; }
-.session-number { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 8px; }
 .transcript-line[hidden] { display: none; }
 h2 { margin-top: 0; }
 .session-list li { margin: 8px 0; }
