@@ -24,10 +24,17 @@ a { color: var(--accent); }
 .hero p { color: var(--muted); margin: 0; }
 .eyebrow { letter-spacing: .16em; font-size: .75rem; }
 .archive, .session-page { width: min(100% - 32px, 1000px); margin: 36px auto 64px; }
-.search-section, .session-list {
+.search-section, .session-list, .session-search {
   padding: 24px; background: var(--surface);
   border: 1px solid var(--border); border-radius: 14px; margin-bottom: 24px;
 }
+.session-search input {
+  width: 100%; padding: 13px 15px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--background);
+  color: var(--text); font: inherit;
+}
+.search-status { color: var(--muted); font-size: .9rem; margin: 8px 0 0; }
+.transcript-line[hidden] { display: none; }
 h2 { margin-top: 0; }
 .session-list li { margin: 8px 0; }
 .topbar {

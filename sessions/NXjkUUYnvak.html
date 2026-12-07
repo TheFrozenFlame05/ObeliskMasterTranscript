@@ -4,17 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Session 38 - &quot;Kidd Deadfoot&quot; (03 08 2026) | Master Transcript</title>
+<title>Session 38 - &quot;Kidd Deadfoot&quot; (03 08 2026) | Obelisk Master Transcript</title>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <header class="topbar">
   <a href="../index.html" class="back-link">← All sessions</a>
-  <a href="https://www.youtube.com/watch?v=NXjkUUYnvak" target="_blank" rel="noopener noreferrer" class="watch-link">Recording ↗</a>
+  <a href="https://www.youtube.com/watch?v=NXjkUUYnvak" target="_blank" rel="noopener noreferrer" class="watch-link">Watch on YouTube ↗</a>
 </header>
 <main class="session-page">
   <h1>Session 38 - &quot;Kidd Deadfoot&quot; (03 08 2026)</h1>
-  <p class="session-description">Transcript · Timestamps open the session recording to that time</p>
+  <p class="session-description">Transcript · Timestamps open the recording to that moment</p>
+  <section class="session-search" aria-label="Search this session">
+    <h2>Search this session</h2>
+    <input id="session-search-input" type="search" placeholder="Search this session&#x27;s transcript..." autocomplete="off">
+    <p id="session-search-status" class="search-status" aria-live="polite"></p>
+  </section>
   <section class="transcript" data-pagefind-body>
     <div class="transcript-line"><a class="timestamp" href="https://www.youtube.com/watch?v=NXjkUUYnvak&amp;t=0s" target="_blank" rel="noopener noreferrer">00:00:00</a><span class="transcript-text">Go. Welcome to session 38. Stop it. And I suppose  what we could call the season finale. Shut up.</span></div>
 <div class="transcript-line"><a class="timestamp" href="https://www.youtube.com/watch?v=NXjkUUYnvak&amp;t=15s" target="_blank" rel="noopener noreferrer">00:00:15</a><span class="transcript-text">Guys, guys, we all died on Tustin&#x27;s birthday.  Oh my god. Tustin dies on Tustin&#x27;s birthday.</span></div>
@@ -1493,5 +1498,28 @@
 <div class="transcript-line"><a class="timestamp" href="https://www.youtube.com/watch?v=NXjkUUYnvak&amp;t=12516s" target="_blank" rel="noopener noreferrer">03:28:36</a><span class="transcript-text">my least favorite and favorite  session. Least favorite session.</span></div>
   </section>
 </main>
+<footer>Obelisk Session Archive</footer>
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+  const input = document.getElementById("session-search-input");
+  const lines = Array.from(document.querySelectorAll(".transcript-line"));
+  const status = document.getElementById("session-search-status");
+  const emptyMessage = "No matching transcript lines.";
+  if (!input || !status || lines.length === 0) return;
+  input.addEventListener("input", () => {
+    const query = input.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    for (const line of lines) {
+      const matches = !query || line.textContent.toLocaleLowerCase().includes(query);
+      line.hidden = !matches;
+      if (matches) visible += 1;
+    }
+    if (!query) status.textContent = `${lines.length} transcript lines`;
+    else if (visible === 0) status.textContent = emptyMessage;
+    else status.textContent = `${visible} matching transcript line(s)`;
+  });
+  status.textContent = `${lines.length} transcript lines`;
+});
+</script>
 </body>
 </html>

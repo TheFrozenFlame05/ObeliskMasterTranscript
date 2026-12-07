@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Session 15 - &quot;Polar Express&quot; (04 05 2025) | Campaign Transcripts</title>
+<title>Session 15 - &quot;Polar Express&quot; (04 05 2025) | Obelisk Master Transcript</title>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -14,7 +14,12 @@
 </header>
 <main class="session-page">
   <h1>Session 15 - &quot;Polar Express&quot; (04 05 2025)</h1>
-  <p class="session-description">Transcript · Timestamps open the matching YouTube moment</p>
+  <p class="session-description">Transcript · Timestamps open the recording to that moment</p>
+  <section class="session-search" aria-label="Search this session">
+    <h2>Search this session</h2>
+    <input id="session-search-input" type="search" placeholder="Search this session&#x27;s transcript..." autocomplete="off">
+    <p id="session-search-status" class="search-status" aria-live="polite"></p>
+  </section>
   <section class="transcript" data-pagefind-body>
     <div class="transcript-line"><a class="timestamp" href="https://www.youtube.com/watch?v=BugCF0W-CQI&amp;t=2s" target="_blank" rel="noopener noreferrer">00:00:02</a><span class="transcript-text">Uh, kid had I already forgotten which</span></div>
 <div class="transcript-line"><a class="timestamp" href="https://www.youtube.com/watch?v=BugCF0W-CQI&amp;t=5s" target="_blank" rel="noopener noreferrer">00:00:05</a><span class="transcript-text">one if it was Ander or thistle. Do you</span></div>
@@ -4710,6 +4715,28 @@
 <div class="transcript-line"><a class="timestamp" href="https://www.youtube.com/watch?v=BugCF0W-CQI&amp;t=13170s" target="_blank" rel="noopener noreferrer">03:39:30</a><span class="transcript-text">industry</span></div>
   </section>
 </main>
-<footer>Campaign Transcript Archive</footer>
+<footer>Obelisk Session Archive</footer>
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+  const input = document.getElementById("session-search-input");
+  const lines = Array.from(document.querySelectorAll(".transcript-line"));
+  const status = document.getElementById("session-search-status");
+  const emptyMessage = "No matching transcript lines.";
+  if (!input || !status || lines.length === 0) return;
+  input.addEventListener("input", () => {
+    const query = input.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    for (const line of lines) {
+      const matches = !query || line.textContent.toLocaleLowerCase().includes(query);
+      line.hidden = !matches;
+      if (matches) visible += 1;
+    }
+    if (!query) status.textContent = `${lines.length} transcript lines`;
+    else if (visible === 0) status.textContent = emptyMessage;
+    else status.textContent = `${visible} matching transcript line(s)`;
+  });
+  status.textContent = `${lines.length} transcript lines`;
+});
+</script>
 </body>
 </html>
