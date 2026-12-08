@@ -194,6 +194,30 @@ function clearResults() {
   resultsContainer.replaceChildren();
 }
 
+function countOccurrences(text, query) {
+  if (!query) return 0;
+  const escaped = query.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+  const matches = text.match(new RegExp(escaped, "gi"));
+  return matches ? matches.length : 0;
+}
+
+async function getSessionOccurrenceCount(item, query) {
+  try {
+    const pageUrl = new URL(item.url, window.location.href);
+    const response = await fetch(pageUrl);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const pageHtml = await response.text();
+    const documentPage = new DOMParser().parseFromString(pageHtml, "text/html");
+    const transcriptText = Array.from(
+      documentPage.querySelectorAll(".transcript-text")
+    ).map(element => element.textContent || "").join(" ");
+    return countOccurrences(transcriptText, query);
+  } catch (error) {
+    console.warn("Could not count occurrences for:", item.url, error);
+    return null;
+  }
+}
+
 async function performSearch(event) {
   if (event) event.preventDefault();
   const query = queryInput.value.trim();
@@ -233,9 +257,24 @@ async function performSearch(event) {
     }
 
     const resultData = await Promise.all(search.results.map(result => result.data()));
-    for (const item of resultData) {
+    const counts = await Promise.all(
+      resultData.map(item => getSessionOccurrenceCount(item, query))
+    );
+    const totalOccurrences = counts.reduce(
+      (total, count) => total + (count === null ? 0 : count), 0
+    );
+    const unavailableCounts = counts.filter(count => count === null).length;
+
+    for (let index = 0; index < resultData.length; index++) {
+      const item = resultData[index];
+      const occurrenceCount = counts[index];
       const article = document.createElement("article");
       article.className = "archive-result";
+      const countLabel = document.createElement("p");
+      countLabel.className = "archive-result-count";
+      countLabel.textContent = occurrenceCount === null
+        ? "Occurrence count unavailable"
+        : `${occurrenceCount} occurrence${occurrenceCount === 1 ? "" : "s"}`;
       const link = document.createElement("a");
       link.className = "archive-result-title";
       link.href = item.url;
@@ -245,10 +284,10 @@ async function performSearch(event) {
       // Pagefind returns excerpts with HTML entities escaped; its <mark>
       // elements are intentionally rendered to highlight matching words.
       excerpt.innerHTML = item.excerpt || item.plain_excerpt || "";
-      article.append(link, excerpt);
+      article.append(countLabel, link, excerpt);
       resultsContainer.append(article);
     }
-    status.textContent = `${search.results.length} matching session page(s) in sessions ${first}–${last}`;
+    status.textContent = `${totalOccurrences} total occurrence${totalOccurrences === 1 ? "" : "s"} of “${query}” across ${search.results.length} matching session page(s) in sessions ${first}–${last}${unavailableCounts ? ` (${unavailableCounts} count(s) unavailable)` : ""}.`;
   } catch (error) {
     console.error("Archive search failed:", error);
     status.textContent = "Search could not be loaded. Please refresh the page and try again.";
