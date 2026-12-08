@@ -196,9 +196,15 @@ function clearResults() {
 
 function countOccurrences(text, query) {
   if (!query) return 0;
-  const escaped = query.replace(/[.*+?^${}()|[\]\]/g, "\$&");
-  const matches = text.match(new RegExp(escaped, "gi"));
-  return matches ? matches.length : 0;
+  const haystack = text.toLocaleLowerCase();
+  const needle = query.toLocaleLowerCase();
+  let count = 0;
+  let position = 0;
+  while ((position = haystack.indexOf(needle, position)) !== -1) {
+    count += 1;
+    position += needle.length;
+  }
+  return count;
 }
 
 async function getSessionOccurrenceCount(item, query) {
