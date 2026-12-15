@@ -212,12 +212,11 @@ function clearResults() {
   resultsContainer.replaceChildren();
 }
 
+
+
 function countOccurrences(text, query) {
     if (!query) return 0;
 
-    const haystack = text.toLocaleLowerCase();
-
-    // Detect and remove surrounding quotation marks.
     const trimmedQuery = query.trim();
     const isQuoted =
         (trimmedQuery.startsWith('"') && trimmedQuery.endsWith('"')) ||
@@ -229,27 +228,22 @@ function countOccurrences(text, query) {
 
     if (!cleanQuery) return 0;
 
-    // Escape special regex characters.
-    const escaped = cleanQuery.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+    const haystack = text.toLocaleLowerCase();
+    const needle = cleanQuery.toLocaleLowerCase();
 
-    let pattern;
-
-    if (isQuoted) {
-        // Quoted searches: exact word or exact phrase.
-        const phrase = escaped.replace(/\s+/g, "\s+");
-        pattern = `(?<![\p{L}\p{N}_])${phrase}(?![\p{L}\p{N}_])`;
-    } else if (!/\s/.test(cleanQuery)) {
-        // Unquoted single words: include words beginning with the query.
-        pattern = `(?<![\p{L}\p{N}_])${escaped}[\p{L}\p{N}_]*`;
-    } else {
-        // Unquoted phrases: match the complete phrase.
-        const phrase = escaped.replace(/\s+/g, "\s+");
-        pattern = `(?<![\p{L}\p{N}_])${phrase}(?![\p{L}\p{N}_])`;
+    // Quoted searches and phrases require an exact phrase match.
+    if (isQuoted || needle.includes(" ")) {
+        return haystack.split(needle).length - 1;
     }
 
-    const regex = new RegExp(pattern, "giu");
-    return [...text.matchAll(regex)].length;
+    // Unquoted single words also match longer words beginning
+    // with the search term, such as detail and detailing.
+    const words = haystack.match(/[a-zA-Z0-9_]+/g) || [];
+
+    return words.filter(word => word.startsWith(needle)).length;
 }
+
+
 
 async function getSessionOccurrenceCount(item, query) {
   try {
